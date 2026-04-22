@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Family Recruitment Playbook</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --heading-color: #0f172a;
+            --primary-accent: #4f46e5;
+            --secondary-accent: #818cf8;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            margin-top: 1rem;
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -3rem auto 3rem auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .intro-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--heading-color);
+            font-size: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--primary-accent);
+            font-size: 1.35rem;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .alert {
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+            color: #92400e;
+            font-size: 1.1rem;
+        }
+
+        .alert strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .script-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 6px solid var(--primary-accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Inter', monospace;
+            font-size: 0.95rem;
+            color: #334155;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin-top: 1rem;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: var(--primary-accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        ul, ol {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background-color: var(--primary-accent);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .data-table th {
+            background-color: #f8fafc;
+            color: var(--heading-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .phone-highlight {
+            font-weight: 600;
+            color: var(--primary-accent);
+        }
+
+        @media (max-width: 640px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .data-table { 
+                display: block; 
+                overflow-x: auto; 
+                white-space: nowrap; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Host Family Recruitment</h1>
+        <p>A strategic playbook targeting 100 host families in OR & WA by August using a data-driven community ecosystem.</p>
+    </header>
+
+    <div class="container">
+        <div class="intro-card">
+            <h2>The Core Challenge</h2>
+            <p><strong>Why are the cold emails not working?</strong> Hosting a student requires an immense amount of trust, space, and a high level of personal commitment. It is not an impulse decision somebody makes via cold email. People ignore cold outreach for things far simpler than letting a stranger live in their home.</p>
+            
+            <p><strong>Are consumer data vendors the answer?</strong> Buying lists of random homeowners based on income or "spare bedrooms" will not work because algorithms cannot detect "willingness to host." However, we <em>can</em> use B2B data vendors to find the people who *do* know who is willing to host.</p>
+            
+            <div class="alert">
+                <strong>The Strategic Pivot</strong>
+                Stop cold-emailing massive lists of general consumers. You will burn your email domain reputation. Instead, use cold emailing and calling to target local <strong>Community Gatekeepers</strong> and ask them for warm referrals.
+            </div>
+        </div>
+
+        <h2>I. Infrastructure & Target Mapping</h2>
+        <div class="grid-2">
+            <div class="card">
+                <span class="badge">Target Metros</span>
+                <p>Focus on highly engaged hubs like <strong>Eugene, Portland, Bend (OR)</strong> and <strong>Tacoma, Spokane (WA)</strong>.</p>
+            </div>
+            <div class="card">
+                <span class="badge">Target Gatekeepers</span>
+                <ul>
+                    <li>High School Principals & Counselors</li>
+                    <li>Band Directors & Varsity Coaches</li>
+                    <li>YMCA / Community Center Directors</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>II. Scaling the Outreach Engine</h2>
+        <div class="card">
+            <h3>Apollo.io</h3>
+            <p>The best budget-friendly tool for finding administrative emails. Sign up, filter by Title (e.g., "Principal", "Rotary President") and Location ("Oregon", "Washington"). This ensures your 100-email blasts hit high-leverage targets.</p>
+            
+            <h3>Seamless.AI or Lusha</h3>
+            <p>Use these to find direct cell phone numbers. If you don't have these tools, use the <strong>Direct Front Desk Cold Call Script</strong> below to get through the gatekeepers via their public office numbers.</p>
+        </div>
+
+        <h2>III. Execution Scripts</h2>
+        <p>In cold outreach, frame the opportunity as an exclusive cultural experience, not a desperate plea to solve a housing shortage.</p>
+
+        <h3>1. The "Direct Front Desk" Cold Call Script</h3>
+        <p><em>Use this when calling a school or organization's main phone line (the numbers provided in the list below) without sending an email first. Your goal is to get past the receptionist to the Gatekeeper.</em></p>
+        <div class="script-box"><strong>Receptionist:</strong> "Churchill High School, how can I help you?"
+
+<strong>You:</strong> "Hi there! I'm calling from [Non-Profit Name]. I have a quick question about a student moving to the area this fall that I was hoping to run by the Principal, [Gatekeeper's Last Name]—is he/she available for 30 seconds, or is there a better time to call back?"
+
+<em>(When connected to Gatekeeper)</em>: 
+"Hi [Gatekeeper Name], I know you are incredibly busy, so I’ll be brief. I'm with a non-profit placing an exceptional student who is moving to your area this fall. Because you know the community so well, I was wondering if you might know of 1 or 2 families in your network who have the heart and space to host a student? I'm not asking you to host, just hoping for a point in the right direction."</div>
+
+        <h3>2. The "Gatekeeper" Cold Email (Via Apollo)</h3>
+        <div class="script-box"><strong>Subject:</strong> Quick question regarding [Student's First Name] / [Target City]
+
+Hi [First Name],
+
+I’m working with a new non-profit finding host families for exceptional high school and college students. We have a highly vetted, bright student named [Student Name] who is hoping to study in [City Name] this upcoming fall.
+
+We know cold outreach to families rarely works for something as important as this. As a [Their Title], you know the families in [City Name] who are deeply invested in student success and cultural exchange. 
+
+Could I buy you a (virtual) coffee for 10 minutes next week? I would love your advice on the best way we can find 1 or 2 families in your network who might be open to this opportunity. 
+
+Best, 
+[Name]</div>
+
+        <h3>3. The Warm Referral Email </h3>
+        <p><em>Use this when a Gatekeeper gives you a name (e.g. "You should talk to the Smiths").</em></p>
+        <div class="script-box"><strong>Subject:</strong> [Gatekeeper Name] suggested we connect!
+
+Hi [Family Name],
+
+I was speaking with [Gatekeeper Name] recently about an incredible student who is moving to the area this fall. [Gatekeeper Name] spoke highly of you and mentioned you might be the perfect people to connect with.
+
+We are currently looking for a host family who might be interested in a unique cultural exchange experience. There is zero pressure or expectation, but [Gatekeeper Name] thought it might be something you'd find rewarding.
+
+Would you be open to a brief 5-minute phone call later this week just to hear a bit more about the program to see if it aligns with your family? 
+
+Thanks,
+[Your Name]</div>
+
+        <h2>IV. The PNW Gatekeeper Seed List</h2>
+        <p>To give you an immediate head start, we mapped the Gatekeeper architecture across 5 major metros. Drop these 15 premium contacts into the calling and email scripts above <strong>right now</strong>.</p>
+
+        <div class="card" style="padding: 0; overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Title</th>
+                        <th>Organization</th>
+                        <th>City</th>
+                        <th>Format / Email</th>
+                        <th>Office Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Kee Zublin</td><td>Principal</td><td>South Eugene High School</td><td>Eugene, OR</td><td>zublin_k@4j.lane.edu</td><td class="phone-highlight">541-790-8000</td></tr>
+                    <tr><td>Ricci Huling</td><td>Principal</td><td>North Eugene High School</td><td>Eugene, OR</td><td>huling_r@4j.lane.edu</td><td class="phone-highlight">541-790-4500</td></tr>
+                    <tr><td>Kevin Rodemack</td><td>Principal</td><td>Churchill High School</td><td>Eugene, OR</td><td>rodemack_k@4j.lane.edu</td><td class="phone-highlight">541-790-5100</td></tr>
+                    <tr><td>Mike Ingman</td><td>Principal</td><td>Sheldon High School</td><td>Eugene, OR</td><td>ingman_m@4j.lane.edu</td><td class="phone-highlight">541-790-6600</td></tr>
+                    <tr><td>Andy Dey</td><td>Superintendent</td><td>Eugene School District 4J</td><td>Eugene, OR</td><td>dey_a@4j.lane.edu</td><td class="phone-highlight">541-790-7700</td></tr>
+                    <tr><td>Alyssa Dodds</td><td>Principal</td><td>Willamette High School</td><td>Eugene, OR</td><td>alyssa.dodds@...</td><td class="phone-highlight">541-689-0731</td></tr>
+                    <tr><td>Shelly Ivey</td><td>Exec. Director</td><td>Boys & Girls Clubs EV</td><td>Eugene, OR</td><td>shelly@bgcev.org</td><td class="phone-highlight">541-345-9939</td></tr>
+                    <tr><td>Brian Steffen</td><td>CEO</td><td>Eugene Family YMCA</td><td>Eugene, OR</td><td>brian@eugeneymca.org</td><td class="phone-highlight">541-686-9622</td></tr>
+                    <tr><td>James McGee</td><td>Principal</td><td>Grant High School</td><td>Portland, OR</td><td>jmcgee@pps.net</td><td class="phone-highlight">503-916-6115</td></tr>
+                    <tr><td>Christopher Reese</td><td>Principal</td><td>Bend Senior High School</td><td>Bend, OR</td><td>christopher.reese@...</td><td class="phone-highlight">541-355-3700</td></tr>
+                    <tr><td>Donna Servignat</td><td>Principal</td><td>Summit High School</td><td>Bend, OR</td><td>donna.servignat@...</td><td class="phone-highlight">541-355-4000</td></tr>
+                    <tr><td>Shannon Marshall</td><td>Principal</td><td>Stadium High School</td><td>Tacoma, WA</td><td>smarsha@tacoma...</td><td class="phone-highlight">253-571-3100</td></tr>
+                    <tr><td>Bernadette Ray</td><td>Principal</td><td>Silas High School</td><td>Tacoma, WA</td><td>bray@tacoma.k12.wa.us</td><td class="phone-highlight">253-571-6000</td></tr>
+                    <tr><td>Ivan Corley</td><td>Principal</td><td>Lewis & Clark HS</td><td>Spokane, WA</td><td>ivanc@spokaneschools.org</td><td class="phone-highlight">509-354-6900</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
